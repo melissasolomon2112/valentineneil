@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Melissa's Valentine 💝</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ffb199);
+  color:#fff;
+  text-align:center;
+  overflow:hidden
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:20px;
+  position:relative
+}
+
+.page.active{display:flex}
+
+button{
+  padding:14px 22px;
+  margin:10px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer
+}
+
+.start{
+  background:#ff2d55;
+  color:#fff;
+  font-size:22px;
+  animation:pulse 1.5s infinite
+}
+
+.option{
+  background:#ffffff22;
+  color:#fff;
+  width:280px;
+  font-size:16px
+}
+
+.option:hover{background:#ffffff44}
+
+input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  width:280px;
+  text-align:center
+}
+
+.yes{
+  background:#2ecc71;
+  color:#043b1c;
+  font-size:34px;
+  font-weight:900;
+  padding:22px 40px;
+  animation:sparkle 1.2s infinite
+}
+
+/* FIXED NO BUTTON */
+.no{
+  background:#ff4d4d;
+  color:#3a0505;
+  font-size:14px;
+  position:absolute;
+  z-index:9999
+}
+
+.congrats{
+  margin-top:15px;
+  font-size:20px;
+  font-weight:800;
+  animation:pop .6s ease
+}
+
+.love-box{
+  background:rgba(255,255,255,.18);
+  padding:28px;
+  border-radius:24px;
+  max-width:420px
+}
+
+@keyframes pop{
+  0%{transform:scale(.8);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+@keyframes sparkle{
+  0%{box-shadow:0 0 5px #fff}
+  50%{box-shadow:0 0 30px #fff}
+  100%{box-shadow:0 0 5px #fff}
+}
+
+/* CONFETTI FALL */
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="home" class="page active">
+  <h1>Questions to Become Melissa's Valentine 💝</h1>
+  <button class="start" onclick="go('q1')">Start 💘</button>
+</div>
+
+<div id="q1" class="page">
+  <h2>Q1) When did we first meet?</h2>
+  <button class="option" onclick="wrong()">😶‍🌫️ 4th July</button>
+  <button class="option" onclick="wrong()">🤨 8th August</button>
+  <button class="option" onclick="correctBasic('q2')">🤔7th August</button>
+  <button class="option" onclick="wrong()">🤓 20th July</button>
+</div>
+
+<div id="q2" class="page">
+  <h2>Q2) What did I gift you when we first met?</h2>
+  <button class="option" onclick="wrong()">🛵 Long Ride</button>
+  <button class="option" onclick="wrong()">🍾 Ballantine</button>
+  <button class="option" onclick="wrong()">💌 Card</button>
+  <button class="option" onclick="correctBasic('q3')">All of the above👆</button>
+</div>
+
+<div id="q3" class="page">
+  <h2>Q3) When I'm stressed, what do I need?</h2>
+  <button class="option" onclick="wrong()">Fix it now 🛎🤯</button>
+  <button class="option" onclick="correctBasic('q4')">Space and silence 🤫😶</button>
+  <button class="option" onclick="wrong()">Correction 😩✅️</button>
+  <button class="option" onclick="wrong()">Food ️🍛😋</button>
+</div>
+
+<div id="q4" class="page">
+  <h2>Q4) What's my love language?</h2>
+  <button class="option" onclick="wrong()">Words 🗣</button>
+  <button class="option" onclick="wrong()">Time ⌚️</button>
+  <button class="option" onclick="wrong()">Touch 👩‍❤️‍💋‍👨</button>
+  <button class="option" onclick="correctBasic('q5')">All from you 😘</button>
+</div>
+
+<div id="q5" class="page">
+  <h2>Q5) Favorite thing about us?</h2>
+  <button class="option" onclick="wrong()">Talking 📞🙂</button>
+  <button class="option" onclick="wrong()">Laughing 🤣🤣</button>
+  <button class="option" onclick="correctBasic('q6')">Supporting 🫂</button>
+  <button class="option" onclick="wrong()">Dates 👩‍❤️‍💋‍👨</button>
+</div>
+
+<div id="q6" class="page">
+  <h2>Q6) What makes me feel loved?</h2>
+  <button class="option" onclick="wrong()">Compliment 😍</button>
+  <button class="option" onclick="correctBasic('q7')">I'm proud of you 👏</button>
+  <button class="option" onclick="wrong()">Attention 💅</button>
+</div>
+
+<div id="q7" class="page">
+  <h2>Q7) Valentine Gift?</h2>
+  <input placeholder="Type your cute answer 💕"><br>
+  <button class="option" onclick="submitGift('q8')">Submit</button>
+</div>
+
+<div id="q8" class="page">
+  <h2>Q8) Dress color?</h2>
+  <button class="option" onclick="wrong()">🤍 White</button>
+  <button class="option" onclick="wrong()">💙 Blue</button>
+  <button class="option" onclick="wrong()">💚 Green</button>
+  <button class="option" onclick="correctBasic('q9')">❤️ Deep Red</button>
+</div>
+
+<div id="q9" class="page">
+  <h2>Q9) What gift would you accept?</h2>
+  <input placeholder="Tell Melissa 😌"><br>
+  <button class="option" onclick="submitGift('final')">Submit</button>
+</div>
+
+<div id="final" class="page">
+  <h1>NeilBrandon Baretto 💘</h1>
+  <h2>Will you be my Valentine?</h2>
+  <button class="yes" onclick="yesClicked()">YES</button>
+  <button class="no" id="noBtn">NO</button>
+</div>
+
+<div id="yes" class="page">
+  <div class="love-box">
+    <h1>Congratulations 🎊</h1>
+    <h1>Melissa's Valentine!! 💖</h1>
+    <h2>May this Valentine's Day bring you LOVE, SMILES and LAUGHTER!</h2>
+    <p>Forever started with a YES 💞</p>
+  </div>
+</div>
+
+<div id="wrong" class="page">
+  <h1>Better luck next year 😎</h1>
+</div>
+
+<script>
+
+function hideAll(){
+  document.querySelectorAll('.page')
+  .forEach(p=>p.classList.remove('active'))
+}
+
+function go(id){
+  hideAll();
+  document.getElementById(id).classList.add('active')
+}
+
+function showPopup(html,next){
+  const p=document.createElement('div');
+  p.className='congrats';
+  p.innerHTML=html;
+
+  document.querySelector('.page.active')
+  .appendChild(p);
+
+  setTimeout(()=>go(next),1200);
+}
+
+function correctBasic(next){
+  showPopup('Congratulations 🎊',next)
+}
+
+/* INPUT CHECK */
+function submitGift(next){
+  const input=document.querySelector('.page.active input');
+
+  if(!input.value.trim()){
+    alert("Type something cute first 💕");
+    return;
+  }
+
+  showPopup('Nice answer 💖',next);
+}
+
+function wrong(){
+  go('wrong')
+}
+
+/* NO BUTTON RUNNING */
+const noBtn=document.getElementById('noBtn');
+
+function moveNo(){
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-50);
+
+  noBtn.style.left=x+'px';
+  noBtn.style.top=y+'px';
+}
+
+if(noBtn){
+  setInterval(moveNo,200);
+  document.addEventListener('mousemove',moveNo);
+  document.addEventListener('touchstart',moveNo);
+}
+
+/* CONFETTI */
+function launchConfetti(){
+
+  for(let i=0;i<50;i++){
+
+    const c=document.createElement('div');
+
+    c.style.position='fixed';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-10px';
+    c.style.width='8px';
+    c.style.height='8px';
+    c.style.background='white';
+    c.style.opacity=Math.random();
+    c.style.borderRadius='50%';
+    c.style.animation=`fall ${3+Math.random()*3}s linear`;
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+
+function yesClicked(){
+  go('yes');
+  launchConfetti();
+}
+
+</script>
+<form id="answerForm" action="https://formsubmit.co/melissasolomon2112@gmail.com" method="POST" style="display:none;">
+
+  <input type="hidden" name="Q7_Gift" id="ans7">
+  <input type="hidden" name="Q9_Wanted_Gift" id="ans9">
+
+  <!-- Extra settings -->
+  <input type="hidden" name="_subject" value="Melissa's Valentine Answers 💖">
+  <input type="hidden" name="_captcha" value="false">
+
+</form>
+
+
+</body>
+</html>
